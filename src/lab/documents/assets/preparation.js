@@ -211,6 +211,8 @@ class PreparationPreview extends HTMLElement {
 
 class WellVolume extends HTMLElement {
   connectedCallback() {
+    // Reagent inputs state the volume to load. Location cards follow the preview.
+    if (!this.classList.contains("well-preview-volume")) return;
     const scope = this.closest("lab-worksheet");
     const preview = scope.querySelector("lab-preparation");
     this.events = new AbortController();
@@ -219,7 +221,7 @@ class WellVolume extends HTMLElement {
   }
 
   disconnectedCallback() {
-    this.events.abort();
+    this.events?.abort();
   }
 
   showFrame(frame) {
