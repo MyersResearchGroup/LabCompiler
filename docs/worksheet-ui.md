@@ -47,6 +47,12 @@ Each preview change publishes `lab:previewchange` inside its worksheet. `<lab-we
 
 The initial plate maps and loads remain visible without JavaScript. Printing selects the initial state and hides playback controls; closing print preview restores the selected state. Each plate is a keyboard stop: arrow keys move between used wells in a row or column, Home/End move to the first/last used well, and Enter opens its details.
 
+## Appearance and embedding
+
+The worksheet uses the Lab Compiler palette and type. `worksheet.css` defines each colour token once with `light-dark()`, so `color-scheme` chooses the light or dark value. A worksheet opened from disk follows the reader's system preference, and print always uses the light values. Crimson Pro, Archivo, and IBM Plex Mono ship in `assets/fonts/` with their OFL licences, and `render.py` embeds their Latin subsets as data URLs. This adds about 230 KB to each worksheet. Characters outside these subsets fall back to the next faces in each font stack.
+
+A page that shows the worksheet in an iframe controls it through two attributes on `<html>`. `data-theme="light"` or `"dark"` fixes the theme; with no attribute, the worksheet follows the system preference. `data-embedded` removes the worksheet's own page background, card frame, and masthead, so the host page supplies the surface and the branding. To change the theme while the page is open, the host posts `{ type: "lab-compiler:theme", theme: "light" | "dark" | "system" }` to the frame. `theme.js` applies the message without reloading, so inspector and playback state are kept. The worksheet accepts the message only from its parent window.
+
 ## Making changes
 
 For a content change, update the relevant view record and preparation code, then its template. For a visual change, edit the component template and stylesheet. For a new interaction, give the component its own behavior instead of adding chart or card logic to the page renderer. Add any new asset to the ordered manifests in `render.py`; there is no separate frontend build or runtime asset fetch.

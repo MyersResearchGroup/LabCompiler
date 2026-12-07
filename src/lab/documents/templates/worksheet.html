@@ -10,7 +10,10 @@
 <lab-worksheet>
   <main>
     <header>
-      <div class="masthead"><span class="brand">Lab Compiler</span><span>Protocol worksheet</span></div>
+      <div class="masthead">
+        <span class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 64 64" width="26" height="26"><rect class="mark-tile" width="64" height="64" rx="15"/><rect x="17" y="17.5" width="31" height="5.5" rx="2.75" fill="#f0e3c9" fill-opacity=".34"/><rect class="mark-arrow" x="22" y="36" width="26" height="5.5" rx="2.75"/><path class="mark-arrow" d="M27 33.25 20 38.75 27 44.25" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>The Lab Compiler</span>
+        <span>Protocol worksheet</span>
+      </div>
       <h1>{{ document.protocol.name }}</h1>
       {% if document.summary %}<p class="description">{{ document.summary }}</p>{% endif %}
       <dl class="overview">
@@ -22,9 +25,9 @@
       </dl>
     </header>
     <nav aria-label="Document sections">
-      <a href="#materials">01 Materials</a>
-      {% if document.preparation.plates %}<a href="#preparation">02 Preparation</a>{% endif %}
-      <a href="#procedure">{{ "03" if document.preparation.plates else "02" }} Procedure</a><a href="#volumes">{{ "04" if document.preparation.plates else "03" }} Final volumes</a><a href="#details">Plan details</a>
+      <a href="#materials"><span>01</span> Materials</a>
+      {% if document.preparation.plates %}<a href="#preparation"><span>02</span> Preparation</a>{% endif %}
+      <a href="#procedure"><span>{{ "03" if document.preparation.plates else "02" }}</span> Procedure</a><a href="#volumes"><span>{{ "04" if document.preparation.plates else "03" }}</span> Final volumes</a><a href="#details">Plan details</a>
     </nav>
     {% if document.target.setup %}
     <section class="setup" aria-labelledby="setup-title"><h2 id="setup-title">Equipment setup</h2>

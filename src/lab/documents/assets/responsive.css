@@ -1,12 +1,13 @@
 @media (hover: hover) and (pointer: fine) {
-  nav a:hover, summary:hover { color: #103c32; text-decoration: underline; }
-  .procedure tbody tr:hover { background: #f6f9f7; }
+  nav a:hover, summary:hover { color: var(--amber-deep); text-decoration: underline; }
+  .procedure tbody tr:hover { background: var(--tint); }
   .inspect:hover { color: var(--accent); text-decoration-style: solid; }
-  .inspector-close:hover { background: #edf5f1; color: var(--accent); }
+  .inspector-close:hover { background: var(--wash); color: var(--accent); }
 }
 @media (max-width: 760px) {
   body { padding: 0; }
   main { border-inline: 0; border-radius: 0; padding: 28px 20px; }
+  :root[data-embedded] main { padding: 20px 16px 28px; }
   .masthead { font-size: 10px; }
   .overview { gap: 16px 10px; grid-template-columns: repeat(2, 1fr); }
   nav { column-gap: 20px; }
