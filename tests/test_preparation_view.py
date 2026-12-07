@@ -118,6 +118,19 @@ def test_preview_payload_and_svg_labels_are_escaped_and_standalone():
     assert "data-preview-position" in html and 'data-preview-step="1"' in html
 
 
+def test_reagent_inputs_keep_the_loaded_volume_while_location_cards_follow_the_preview():
+    p = Protocol("Loaded stock")
+    source = p.container("stock", contents="Buffer", volume=100 * uL, capacity=200 * uL)
+    output = p.container("output", capacity=200 * uL)
+    p.transfer(source, output, volume=10 * uL)
+    html = compile(p, to=None).files["protocol.html"]
+    inputs = re.search(r'class="plate-inputs".*?</details>', html, re.DOTALL).group(0)
+    assert "well-preview-volume" not in inputs
+    assert 'data-volume-value>100<' in inputs
+    assert 'class="well-preview-volume"' in html
+    assert 'if (!this.classList.contains("well-preview-volume")) return;' in html
+
+
 def test_instructions_without_resources_do_not_render_empty_plate_controls():
     p = Protocol("Operator only")
     p.manual("Prepare the work area.")
