@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed behavior
+
+- The protocol worksheet uses the Lab Compiler palette and typefaces, and follows the reader's light or dark preference; print stays light. Crimson Pro, Archivo, and IBM Plex Mono are embedded, so a worksheet is about 230 KB larger and still needs no network access. A host page can fix the theme with `data-theme` on `<html>`, drop the worksheet's own frame with `data-embedded`, and change the theme live by posting a `lab-compiler:theme` message.
+
 ## 0.3.0
 
 ### Changed behavior

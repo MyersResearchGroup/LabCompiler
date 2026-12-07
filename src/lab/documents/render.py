@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+from dataclasses import dataclass
 from importlib.resources import files
 
 from jinja2 import Environment, PackageLoader, StrictUndefined
@@ -19,7 +21,26 @@ STYLESHEETS = (
     "responsive.css",
     "print.css",
 )
-SCRIPTS = ("flow-profile.js", "transfer-motion.js", "preparation.js", "inspector.js")
+SCRIPTS = ("theme.js", "flow-profile.js", "transfer-motion.js", "preparation.js", "inspector.js")
+
+
+@dataclass(frozen=True)
+class Font:
+    family: str
+    file: str
+    weight: str
+    stretch: str = "100%"
+
+
+# The brand faces, embedded so the worksheet keeps its type offline. Each is
+# the Latin subset; characters outside it fall back to the next faces in the
+# font stacks in worksheet.css.
+FONTS = (
+    Font("Lab Display", "crimson-pro-latin-wght-normal.woff2", "200 900"),
+    Font("Lab Sans", "archivo-latin-wdth-normal.woff2", "100 900", "62% 125%"),
+    Font("Lab Mono", "ibm-plex-mono-latin-400-normal.woff2", "400"),
+    Font("Lab Mono", "ibm-plex-mono-latin-600-normal.woff2", "600"),
+)
 
 environment = Environment(
     loader=PackageLoader("lab.documents", "templates"),
@@ -37,10 +58,23 @@ environment.filters.update(
 )
 
 
+def font_face(font: Font) -> str:
+    data = files("lab.documents").joinpath("assets", "fonts", font.file).read_bytes()
+    source = f"data:font/woff2;base64,{base64.b64encode(data).decode('ascii')}"
+    return (
+        f'@font-face {{ font-family: "{font.family}"; font-style: normal; font-display: block; '
+        f"font-weight: {font.weight}; font-stretch: {font.stretch}; "
+        f'src: url({source}) format("woff2"); }}'
+    )
+
+
 def render(compilation: compiler.Compilation) -> str:
     assets = files("lab.documents").joinpath("assets")
     stylesheet = "\n".join(
-        assets.joinpath(name).read_text(encoding="utf-8") for name in STYLESHEETS
+        [
+            *map(font_face, FONTS),
+            *(assets.joinpath(name).read_text(encoding="utf-8") for name in STYLESHEETS),
+        ]
     )
     script = "\n".join(assets.joinpath(name).read_text(encoding="utf-8") for name in SCRIPTS)
     return environment.get_template("worksheet.html").render(

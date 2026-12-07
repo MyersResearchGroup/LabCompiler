@@ -168,3 +168,19 @@ def test_native_profiles_use_only_rates_captured_in_the_plan():
     assert "Not a measured trace" in html
     assert 'data-start="0" data-end="2" data-rate="6" data-volume="12"' in html
     assert 'data-start="2" data-end="5" data-rate="-4" data-volume="12"' in html
+
+
+def test_worksheet_carries_the_brand_faces_and_follows_the_host_theme():
+    p = Protocol("Themed")
+    source = p.container("stock", contents="Water", volume=40 * uL, capacity=200 * uL)
+    p.transfer(source, p.container("output", capacity=200 * uL), volume=10 * uL)
+    html = compile(p, to=None).files["protocol.html"]
+    faces = re.findall(
+        r'@font-face \{ font-family: "([^"]+)";[^}]*src: url\(data:font/woff2;base64,', html
+    )
+    assert faces == ["Lab Display", "Lab Sans", "Lab Mono", "Lab Mono"]
+    assert "color-scheme: light dark;" in html
+    assert ':root[data-theme="dark"] { color-scheme: dark; }' in html
+    assert ":root[data-embedded] .masthead { display: none; }" in html
+    assert '"lab-compiler:theme"' in html
+    assert "http://" not in html.split("<body>")[0] and "https://" not in html.split("<body>")[0]
